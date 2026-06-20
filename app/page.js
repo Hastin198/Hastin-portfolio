@@ -23,14 +23,10 @@ const NAV = [
 
 const TECH_SKILLS = [
   { name: 'Vibe Coding', icon: Sparkles, level: 95, color: 'from-fuchsia-500 to-purple-500' },
-  { name: 'Python', icon: Code2, level: 90, color: 'from-yellow-400 to-blue-500' },
-  { name: 'SQL', icon: Database, level: 92, color: 'from-sky-400 to-indigo-500' },
   { name: 'Power BI', icon: BarChart3, level: 93, color: 'from-yellow-300 to-orange-500' },
-  { name: 'Tableau', icon: LineChart, level: 88, color: 'from-blue-400 to-indigo-600' },
   { name: 'Excel', icon: Layers, level: 90, color: 'from-emerald-400 to-green-600' },
   { name: 'HTML', icon: Code2, level: 92, color: 'from-orange-400 to-red-500' },
   { name: 'CSS', icon: Palette, level: 88, color: 'from-sky-400 to-blue-600' },
-  { name: 'JavaScript', icon: Terminal, level: 86, color: 'from-yellow-300 to-amber-500' },
 ]
 
 const SOFT_SKILLS = [
@@ -49,11 +45,7 @@ const PROJECT_IMAGES = [
 ]
 
 const PROJECTS = [
-  { title: 'Sales Dashboard', desc: 'End-to-end interactive Power BI sales dashboard with real-time KPIs, regional drill-downs and forecasting.', tags: ['Power BI', 'DAX', 'SQL'], img: PROJECT_IMAGES[0] },
-  { title: 'Netflix Data Analysis', desc: 'Exploratory data analysis on Netflix titles uncovering trends in genre, ratings, country and release patterns.', tags: ['Python', 'Pandas', 'Tableau'], img: PROJECT_IMAGES[1] },
-  { title: 'E-Commerce Sales Analysis', desc: 'Funnel, cohort and RFM analysis on e-commerce data with dashboard for product, customer and revenue insights.', tags: ['SQL', 'Power BI', 'Excel'], img: PROJECT_IMAGES[2] },
-  { title: 'HR Analytics Dashboard', desc: 'Attrition prediction & workforce analytics dashboard tracking engagement, performance and demographic insights.', tags: ['Tableau', 'Python', 'Power BI'], img: PROJECT_IMAGES[3] },
-  { title: 'ZANXA TECH Business Analytics', desc: 'Multi-page executive analytics dashboard for ZANXA TECH — revenue, ops, marketing & predictive AI insights.', tags: ['Power BI', 'AI', 'SQL'], img: PROJECT_IMAGES[4] },
+  { title: 'E-Commerce Sales Analysis', desc: 'Analyzed customer purchasing behavior, sales performance, revenue trends, product categories and business growth metrics using advanced data visualization and reporting techniques.', tags: ['SQL', 'Power BI', 'Excel'], img: PROJECT_IMAGES[2] },
 ]
 
 const CERTS = [
@@ -143,7 +135,7 @@ const EXPERIENCE = [
 ]
 
 const STATS = [
-  { label: 'Projects Completed', value: 5, suffix: '+', icon: Rocket },
+  { label: 'Project', value: 1, icon: Rocket },
   { label: 'Certifications', value: 10, suffix: '+', icon: Award },
   { label: 'Internships', value: 3, suffix: '+', icon: Briefcase },
   { label: 'CGPA', value: 8.04, suffix: '', icon: Trophy, decimals: 2 },
@@ -777,8 +769,7 @@ function Resume() {
             <div className="mt-5 space-y-2.5">
               {[
                 ['Education', 'B.Tech — DMI College • CGPA 8.04'],
-                ['Skills', 'Power BI, Tableau, SQL, Python(Beginner), Excel'],
-                ['Projects', '5+ delivered'],
+                ['Skills', 'Power BI, SQL, Python(Beginner), Excel'],
                 ['Internships', '3 completed'],
                 ['Certifications', '10+ earned'],
               ].map((row, i) => (
@@ -821,14 +812,12 @@ function Resume() {
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
-  const submit = async (e) => {
-    e.preventDefault()
-    setStatus('sending')
-    try {
-      await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-      setStatus('sent'); setForm({ name: '', email: '', message: '' })
-    } catch { setStatus('error') }
-  }
+  const submit = (e) => {
+  e.preventDefault();
+
+  window.location.href =
+    `mailto:hastinmagimai@gmail.com?subject=Portfolio Contact from ${form.name}&body=${form.message}`;
+};
   const items = [
     { icon: Mail, label: 'Email', value: 'hastinmagimai@gmail.com', href: 'mailto:hastinmagimai@gmail.com' },
     { icon: Phone, label: 'WhatsApp', value: '+91 9843499135', href: 'https://wa.me/919843499135' },
